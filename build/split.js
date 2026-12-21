@@ -11,7 +11,7 @@ const LIMIT = 46000;
   // CSS
   let css = '';
   h = h.replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => { css += c + '\n'; return ''; });
-  css = csso.minify(css).css;
+  css = csso.minify(css, { restructure: false }).css;
   const cssParts = [];
   { let cur = ''; for (const rule of css.split(/(?<=\})/)) { if ((cur + rule).length > LIMIT) { cssParts.push(cur); cur = ''; } cur += rule; } if (cur) cssParts.push(cur); }
   cssParts.forEach((c, i) => fs.writeFileSync(path.join(OUT, `s${i}.css`), c));

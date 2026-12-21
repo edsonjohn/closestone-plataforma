@@ -86,7 +86,7 @@ MOBILE_CSS = r'''
 @media (prefers-reduced-motion:reduce){.tbar,.sheet-p,.tabbar .ti{transition:none}}
 </style>
 </head>'''
-R('</style>\n</head>', MOBILE_CSS)
+R('</style>\n</head>', '</style>'+MOBILE_CSS)
 
 # Avatar no topo (abre a folha "Mais")
 R('<header class="tbar"><span class="crumb" id="crumbA"></span>', '<header class="tbar"><span class="crumb" id="crumbA"></span>')

@@ -128,7 +128,7 @@ UX_CSS = r'''
 }
 </style>
 </style>'''.replace('</style>\n</style>','</style>')
-R('</style>\n</head>', UX_CSS + '\n</head>')
+R('</style>\n</head>', '</style>'+UX_CSS + '\n</head>')
 
 UX_JS = r'''
 /* ---------- Início e aulas: interações ---------- */
