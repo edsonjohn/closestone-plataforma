@@ -60,3 +60,5 @@ R("""${i===cur?`<span class="tag ok" style="margin:8px 0 0"><i></i>O teu plano �
   """${i===cur&&S.exp?`<span class="tag ${S.exp>Date.now()?'ok':'wa'}" style="margin:8px 0 0"><i></i>${S.exp>Date.now()?'O teu plano · até':'Terminou a'} ${dd(S.exp)}</span>`""")
 R("""${S.member?`<span class="tag ok"><i></i>Ativo</span>`""", """${S.member?`<span class="tag ok"><i></i>Ativo até ${dd(S.memberUntil)}</span>`""")
 R("""data-kind="${cur>=0?'upgrade':'new'}" style="width:100%">Subir por ${CURF[c](df)}""", """data-kind="${cur>=0?'upgrade':'new'}" style="width:100%">${cur>=0?'Subir por '+CURF[c](df):'Escolher este plano'}""")
+# Sem certificado na plataforma
+R("${badges()}\n${certCard()}`}", "${badges()}`}")
