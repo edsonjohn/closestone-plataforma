@@ -8,3 +8,7 @@
 - Base de dados e contas: Supabase, projeto `closestone` (Londres).
 
 O primeiro administrador é a conta criada com o e-mail edson.j.litsur@gmail.com.
+
+## Onde está publicada
+
+Em closestone.com/plataforma, dentro do repositório do site (edsonjohn/CloseStone, pasta closestone-site/plataforma). Este repositório guarda o código-fonte.

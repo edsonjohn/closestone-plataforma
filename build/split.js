@@ -15,7 +15,7 @@ const LIMIT = 46000;
   const cssParts = [];
   { let cur = ''; for (const rule of css.split(/(?<=\})/)) { if ((cur + rule).length > LIMIT) { cssParts.push(cur); cur = ''; } cur += rule; } if (cur) cssParts.push(cur); }
   cssParts.forEach((c, i) => fs.writeFileSync(path.join(OUT, `s${i}.css`), c));
-  h = h.replace('</head>', cssParts.map((_, i) => `<link rel="stylesheet" href="/s${i}.css">`).join('') + '</head>');
+  h = h.replace('</head>', cssParts.map((_, i) => `<link rel="stylesheet" href="s${i}.css">`).join('') + '</head>');
 
   // Biblioteca Supabase via CDN com SRI
   h = h.replace('<script src="/supabase.js"></script>', '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous"></script>');
@@ -54,7 +54,8 @@ const LIMIT = 46000;
   for (const m of out) { if (cur && (cur + '\n' + m).length > LIMIT) { merged.push(cur); cur = ''; } cur += (cur ? '\n' : '') + m; }
   if (cur) merged.push(cur);
   merged.forEach((m, i) => fs.writeFileSync(path.join(OUT, `a${i}.js`), m));
-  h = h.slice(0, a) + merged.map((_, i) => `<script src="/a${i}.js"></script>`).join('\n') + h.slice(b + '\n}\n</script>'.length);
+  h = h.slice(0, a) + merged.map((_, i) => `<script src="a${i}.js"></script>`).join('\n') + h.slice(b + '\n}\n</script>'.length);
+  h = h.replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">');
   h = h.replace(/\n\s+/g, '\n');
   fs.writeFileSync(path.join(OUT, 'index.html'), h);
   fs.copyFileSync(path.join(ROOT, 'app/vercel.json'), path.join(OUT, 'vercel.json'));
