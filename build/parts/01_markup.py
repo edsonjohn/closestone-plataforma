@@ -76,3 +76,4 @@ CSS = r'''
 </style>
 </head>'''
 R('</head>', CSS)
+R(".lok{margin:12px", ".bnrs{display:grid;gap:12px}\n.lok{margin:12px")
