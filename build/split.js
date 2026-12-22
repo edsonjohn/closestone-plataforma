@@ -10,7 +10,8 @@ const LIMIT = 46000;
 (async () => {
   // CSS
   let css = '';
-  h = h.replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => { css += c + '\n'; return ''; });
+  // só blocos <style> fora de <script> (há HTML com <style> dentro de strings JS)
+  h = h.split(/(<script[\s\S]*?<\/script>)/).map(seg => seg.startsWith('<script') ? seg : seg.replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => { css += c + '\n'; return ''; })).join('');
   css = csso.minify(css, { restructure: false }).css;
   const cssParts = [];
   { let cur = ''; for (const rule of css.split(/(?<=\})/)) { if ((cur + rule).length > LIMIT) { cssParts.push(cur); cur = ''; } cur += rule; } if (cur) cssParts.push(cur); }

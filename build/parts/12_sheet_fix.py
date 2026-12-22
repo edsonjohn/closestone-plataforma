@@ -15,3 +15,18 @@ SHEETFIX = '''
 </style>
 </head>'''
 R('</style>\n</head>', '</style>'+SHEETFIX)
+
+# No Início o cartão "Para começar" já pede o plano: não repetir o aviso
+R("if(!S.plan&&!S.isAdmin)h+=`<div class=\"bnr\"><span class=\"bic\">${ic('spark',18)}</span><div class=\"bt\"><b>Escolhe o teu plano para começar</b>",
+  "if(!S.plan&&!S.isAdmin&&S.sTab!=='painel')h+=`<div class=\"bnr\"><span class=\"bic\">${ic('spark',18)}</span><div class=\"bt\"><b>Escolhe o teu plano para começar</b>")
+
+# Telemóvel: cartões a toda a largura, margens laterais curtas
+EDGE = '''
+<style>
+@media(max-width:760px){
+ body{padding:0!important}
+ .page{padding-left:10px!important;padding-right:10px!important}
+}
+</style>
+</head>'''
+R('</style>\n</head>', '</style>'+EDGE)
