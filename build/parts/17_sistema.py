@@ -108,7 +108,7 @@ html .toast{border-radius:var(--r3)}
  html .fchips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;max-width:100vw;scrollbar-width:none}
  html .stats{grid-template-columns:1fr 1fr;gap:12px}
  html .mhd{flex-wrap:wrap;row-gap:10px}html .mhd .tag{margin-left:56px}
- html .tabs{padding:12px;gap:6px}html .tabs button{flex:none;white-space:nowrap;border:0;margin:0;min-height:38px;padding:8px 15px;border-radius:999px}
+ html .tabs{padding:12px;gap:4px;scroll-snap-type:none}html .tabs button{flex:none;white-space:nowrap;border:0;margin:0;min-height:38px;padding:8px 13px;border-radius:999px}
 }
 </style>
 '''
